@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>EventHub · Live Booking</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="hero">
+        <div class="hero-content">
+          <h1>EventHub</h1>
+          <p>Secure your spot · Experience the moment</p>
+        </div>
+      </header>
+
+      <!-- Events Grid -->
+      <section class="events-section">
+        <div class="section-header">
+          <h2>Upcoming Events</h2>
+          <span class="live-badge">Live now</span>
+        </div>
+        <div id="eventsList" class="events-grid">
+          <!-- dynamic cards -->
+        </div>
+      </section>
+
+      <!-- Booking Form + My Bookings side-by-side on larger screens -->
+      <div class="dashboard">
+        <section class="booking-section card">
+          <h2>Book Tickets</h2>
+          <form id="bookingForm">
+            <div class="form-group">
+              <label for="eventSelect">Select event</label>
+              <select id="eventSelect" required>
+                <option value="">choose an event</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="customerName">Full name</label>
+              <input
+                type="text"
+                id="customerName"
+                required
+                placeholder="e.g. Miss Techie"
+              />
+            </div>
+            <div class="form-group">
+              <label for="customerEmail">Email address</label>
+              <input
+                type="email"
+                id="customerEmail"
+                required
+                placeholder="hellomisstechie@gmail.com"
+              />
+            </div>
+            <div class="form-group">
+              <label for="ticketsCount">Number of tickets</label>
+              <input
+                type="number"
+                id="ticketsCount"
+                min="1"
+                max="10"
+                value="7"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary">Reserve now</button>
+          </form>
+          <div id="bookingMessage" class="message"></div>
+        </section>
+
+        <section class="bookings-section card">
+          <h2>My reservations</h2>
+          <div id="bookingsList">
+            <p class="empty-message">No bookings yet. Grab a ticket above!</p>
+          </div>
+          <button id="clearAllBookingsBtn" class="btn btn-outline">
+            Clear all bookings
+          </button>
+        </section>
+      </div>
+
+      <footer>
+        <p>
+          <i>Live data saved in the browser. Just HTML, CSS and JavaScript.</i>
+        </p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
